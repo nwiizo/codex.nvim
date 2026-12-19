@@ -21,6 +21,7 @@ end
 
 function M.check()
   health.start("codex.nvim")
+  health.info("Plugin version " .. require("codex").version)
 
   if vim.fn.has("nvim-0.12") == 1 then
     health.ok("Neovim 0.12 or newer")

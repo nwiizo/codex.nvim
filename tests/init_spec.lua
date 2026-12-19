@@ -3,7 +3,7 @@ local codex = require("codex")
 local config = require("codex.config")
 
 h.test("reports the release version", function()
-  h.eq("0.0.5", codex.version)
+  h.eq("0.1.0", codex.version)
 end)
 
 h.test("add_paths sends one composer update and emits normalized context", function()
