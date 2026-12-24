@@ -3,11 +3,11 @@ local M = {}
 ---@param path string
 ---@return string
 local function absolute(path)
-  path = vim.fn.expand(path)
-  if path:sub(1, 1) == "/" then
-    return vim.fs.normalize(path)
+  -- expand() can consume backslashes before we identify a drive or UNC share.
+  if path:match("^%a:[/\\]") or path:match("^[/\\][/\\][^/\\]") then
+    return vim.fs.normalize(path, { win = true })
   end
-  return vim.fs.normalize(vim.uv.cwd() .. "/" .. path)
+  return vim.fs.normalize(vim.fs.abspath(vim.fn.expand(path)))
 end
 
 ---@param path string

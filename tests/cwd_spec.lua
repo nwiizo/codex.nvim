@@ -9,6 +9,17 @@ local buffer = vim.api.nvim_create_buf(false, true)
 vim.api.nvim_buf_set_name(buffer, test_root .. "/repo/src/main.lua")
 local canonical_root = vim.uv.fs_realpath(test_root)
 
+h.test("absolute preserves Windows drives and UNC shares without prepending cwd", function()
+  h.eq("C:/Users/test/project", cwd.absolute([[C:\Users\test\project]]))
+  h.eq("D:/work/project", cwd.absolute("D:/work/src/../project"))
+  h.eq("//server/share/project", cwd.absolute([[\\server\share\project]]))
+  h.eq("//server/share/project", cwd.absolute("//server/share/project"))
+end)
+
+h.test("absolute resolves relative directories against cwd", function()
+  h.eq(vim.fs.normalize(vim.uv.cwd() .. "/src"), cwd.absolute("./src"))
+end)
+
 h.test("cwd resolves root, file, nvim, fixed, and callback policies", function()
   h.eq(canonical_root .. "/repo", cwd.resolve(buffer, "root", { ".git" }))
   h.eq(canonical_root .. "/repo/src", cwd.resolve(buffer, "file", { ".git" }))
